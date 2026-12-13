@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horsefolk Random Rabbit</title>
+<meta name="claude:search" content="A private gift-exchange reveal page for a small group of friends. Each person taps their own name, confirms, and sees who they are giving a gift to, that person's mailing address, and notes from the gift survey. Styled as a snowy evergreen holiday card with a white rabbit, like a Secret Santa or Elfster name-draw reveal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2b23;--deep:#0a1f19;--card:#163a2f;--ink:#f3f6f2;--soft:#b9cfc5;--acc:#e0446a;--gold:#f2c14e;--line:#2a5546}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);border-bottom:1px solid var(--line);padding:32px 16px 28px}
+.hw{max-width:880px;margin:0 auto;display:flex;gap:20px;align-items:center}
+header svg{width:92px;height:92px;flex:none}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+header p{margin:8px 0 0;color:var(--soft);font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 16px 56px}
+</style>
+<header><div class="hw">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#163a2f"/><g fill="#f3f6f2"><ellipse cx="40" cy="26" rx="7" ry="20" transform="rotate(-12 40 26)"/><ellipse cx="58" cy="26" rx="7" ry="20" transform="rotate(12 58 26)"/><circle cx="50" cy="52" r="17"/><ellipse cx="50" cy="78" rx="22" ry="15"/></g><g fill="#e0446a"><ellipse cx="40" cy="27" rx="3" ry="13" transform="rotate(-12 40 27)"/><ellipse cx="58" cy="27" rx="3" ry="13" transform="rotate(12 58 27)"/><circle cx="50" cy="57" r="2.6"/></g><circle cx="44" cy="50" r="2.4" fill="#0a1f19"/><circle cx="56" cy="50" r="2.4" fill="#0a1f19"/><rect x="34" y="66" width="32" height="7" rx="2" fill="#f2c14e"/></svg>
+<div><h1>Horsefolk Random Rabbit</h1><p>Tap your own name to see who you're shopping for.</p></div>
+</div></header>
+<main>
+<style>
+#pick h2{font-size:24px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.nm{min-height:64px;padding:14px 16px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:18px;font-weight:600}
+.nm:hover{border-color:var(--gold)}
+.hint{color:var(--soft);font-size:14px;margin-top:18px}
+#confirm,#reveal{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.panel h2{font-size:clamp(26px,4.5vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{min-height:48px;padding:10px 22px;border-radius:999px;border:0;font-weight:700;font-size:17px}
+.pri{background:var(--acc);color:#fff}
+.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lead{color:var(--soft);margin:0 0 6px;font-size:17px}
+.who{font-size:clamp(36px,7vw,56px);color:var(--gold);margin:0 0 22px}
+.addr{background:var(--deep);border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.addr div{font-size:19px;line-height:1.4}
+.addr b{display:block;color:var(--soft);font-size:13px;font-weight:600;margin-bottom:4px}
+.flag{background:#3a1f2a;border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px;margin-top:22px}
+h3{font-family:Fraunces,Georgia,serif;font-size:22px;margin:28px 0 10px}
+dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft);font-weight:600;padding-right:12px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:2px}.panel{padding:20px}}
+.sm{color:var(--soft);font-size:14px;margin-top:22px}
+</style>
+<section id="pick">
+<h2>Who are you?</h2>
+<div class="grid" id="grid"></div>
+<p class="hint">Honor system: only open your own name, so everyone keeps their surprise.</p>
+</section>
+<section id="confirm" class="panel">
+<h2 id="cq"></h2>
+<p class="lead" style="margin-top:12px">Your assignment will show on the next screen.</p>
+<div class="row"><button class="btn pri" id="yes">Yes, show me</button><button class="btn sec" id="no">No, go back</button></div>
+</section>
+<section id="reveal" class="panel" aria-live="polite">
+<p class="lead" id="hi"></p>
+<h2 class="who" id="who"></h2>
+<div class="addr"><div><b>Ship to</b><span id="ad"></span></div><button class="btn sec" id="cp">Copy address</button></div>
+<div class="flag" id="fl"></div>
+<h3>Some notes from last year</h3>
+<dl id="notes"></dl>
+<p class="sm">This year's surveys are still coming in, so check with Max for any updates.</p>
+<div class="row"><button class="btn sec" id="back">Done, hide this</button></div>
+</section>
+</main>
+<script>
+{
+const B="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";
+const raw=Uint8Array.from(atob(B),c=>c.charCodeAt(0)),k=new TextEncoder().encode("horsefolk");
+const D=JSON.parse(new TextDecoder().decode(raw.map((b,i)=>b^k[i%k.length])));
+const $=id=>document.getElementById(id);
+const show=s=>{for(const x of ["pick","confirm","reveal"])$(x).style.display=x===s?"block":"none";window.scrollTo(0,0)};
+let cur=null;
+const grid=$("grid");
+[...D].sort((a,b)=>a.g.localeCompare(b.g)).forEach(p=>{const b=document.createElement("button");b.className="nm";b.textContent=p.g;b.onclick=()=>{cur=p;$("cq").textContent="Are you "+p.g+"?";show("confirm");$("yes").focus()};grid.appendChild(b)});
+$("no").onclick=()=>{cur=null;show("pick")};
+$("back").onclick=()=>{cur=null;$("notes").textContent="";show("pick")};
+$("yes").onclick=()=>{
+ const p=cur;if(!p)return;
+ $("hi").textContent="Hi "+p.g.split(" ")[0]+", you're getting a gift for";
+ $("who").textContent=p.r;
+ const ad=$("ad");ad.textContent="";[p.r,...p.a].forEach((l,i)=>{if(i)ad.appendChild(document.createElement("br"));ad.appendChild(document.createTextNode(l))});
+ const fl=$("fl");fl.textContent=p.f||"";fl.style.display=p.f?"block":"none";
+ const dl=$("notes");dl.textContent="";
+ p.n.forEach(([l,t])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=l;dd.textContent=t;dl.append(dt,dd)});
+ $("cp").textContent="Copy address";
+ show("reveal");
+};
+$("cp").onclick=async()=>{const p=cur;if(!p)return;try{await navigator.clipboard.writeText([p.r,...p.a].join("\n"));$("cp").textContent="Copied"}catch(e){$("cp").textContent="Select and copy above"}};
+}
+</script>
+</body>
+</html>
